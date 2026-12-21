@@ -601,3 +601,32 @@ p{margin:0 0 16px}
 .offer-btn:hover{background:hsl(228 100% 64%);color:#fff}
 @media (max-width:900px){.offer{grid-template-columns:1fr;padding:24px}.offer-title{max-width:none}.offer-btn{justify-self:start}}
 @media (max-width:520px){.offer-facts{grid-template-columns:1fr}.offer-btn{justify-self:stretch;text-align:center}}
+/* Scoreboard sits as a second rounded card under the hero, same inset */
+.proof{margin:0 10px;border-radius:28px}
+.proof::before{inset:0 28px auto}
+@media (max-width:860px){.proof{margin:0 6px;border-radius:22px}.proof::before{inset:0 22px auto}}
+
+/* Section hand-off: the hero sinks back as the scoreboard slides over it */
+.proof{position:relative;z-index:2}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{transform-origin:50% 100%;animation:hero-recede linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    @keyframes hero-recede{to{transform:translateY(22%) scale(.9);filter:brightness(.7) saturate(.8);border-radius:40px}}
+    .stats-lead dd{animation:lead-rise linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    @keyframes lead-rise{from{transform:scale(.7) translateY(30px);letter-spacing:-.02em}to{transform:none}}
+    .proof{animation:proof-lift linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes proof-lift{from{box-shadow:0 -30px 60px -20px hsl(230 60% 10% / 0)}to{box-shadow:0 -30px 60px -20px hsl(230 60% 10% / .45)}}
+  }
+}
+/* Offer bar v2: stacked and centred, button at the bottom */
+.offer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;max-width:880px;padding:clamp(28px,4vw,40px) clamp(20px,4vw,40px)}
+.offer-title{max-width:none;font-size:clamp(20px,2vw,24px)}
+.offer-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
+.offer-facts li{font-size:15.5px;color:hsl(240 6% 86%);white-space:nowrap}
+.offer-facts li::before{top:6px}
+.offer-btn{min-height:52px;padding:0 30px;font-size:17px;margin-top:6px}
+@media (max-width:900px){.offer{grid-template-columns:none}.offer-btn{justify-self:auto}}
+@media (max-width:520px){.offer-facts{flex-direction:column;align-items:flex-start;gap:10px}.offer-btn{align-self:stretch}}
+.offer{max-width:1000px}.offer-facts{gap:10px 24px}@media (max-width:900px){.offer-facts{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;text-align:left}}@media (max-width:520px){.offer-facts{grid-template-columns:1fr}}
+.offer-facts{width:100%}
+.offer-facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:12px 28px;text-align:left}@media (max-width:1100px){.offer-facts{grid-template-columns:repeat(2,auto)}}@media (max-width:520px){.offer-facts{grid-template-columns:1fr}}
