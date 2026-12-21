@@ -57,24 +57,31 @@
     });
   });
 
-  /* Hero row: swap one logo at a time, tucking into the photo and popping back out */
+  /* Hero row: one logo at a time flips like a card to the next brand.
+     Every few seconds the row zooms in and the small pieces pop out from behind the photo. */
   const row = document.querySelector(".orbit-row");
   if (row && !reduce) {
     const pool = [["google-g.svg",""],["openai.svg","oa"],["claude.svg",""],["gemini.svg",""],["perplexity.svg",""],["deepseek.svg",""]];
-    const slots = ["s-l1","s-r1","s-l2","s-r2"].map((k) => row.querySelector("." + k));
+    pool.forEach((p) => { const im = new Image(); im.src = "assets/img/logos/" + p[0]; });
+    const slots = ["s-l2","s-r1","s-l1","s-r2"].map((k) => row.querySelector("." + k));
     const shown = () => slots.map((s) => s.querySelector("img").getAttribute("src").split("/").pop());
-    let n = 0;
-    setInterval(() => {
-      if (document.hidden) return;
-      const slot = slots[n % slots.length]; n++;
-      const img = slot.querySelector("img"), left = slot.classList.contains("s-l1") || slot.classList.contains("s-l2");
-      const next = pool.find((p) => !shown().includes(p[0])); if (!next) return;
-      const dx = left ? 24 : -24;
-      img.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${dx}px) scale(.5)`, opacity: 0 }], { duration: 320, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }).finished.then(() => {
+    let n = 0, busy = false;
+    const flip = () => {
+      if (document.hidden || busy) return;
+      const slot = slots[n++ % slots.length], img = slot.querySelector("img");
+      const free = pool.filter((p) => !shown().includes(p[0]));
+      const next = free[Math.floor(Math.random() * free.length)]; if (!next) return;
+      img.animate([{ transform: "rotateY(0)" }, { transform: "rotateY(90deg)" }], { duration: 230, easing: "cubic-bezier(.5,0,1,.6)", fill: "forwards" }).finished.then(() => {
         img.src = "assets/img/logos/" + next[0]; img.className = next[1];
-        img.animate([{ transform: `translateX(${dx}px) scale(.5)`, opacity: 0 }, { transform: "scale(1.1)", opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+        img.animate([{ transform: "rotateY(-90deg)" }, { transform: "rotateY(12deg)", offset: .75 }, { transform: "rotateY(0)" }], { duration: 420, easing: "cubic-bezier(0,.5,.4,1)", fill: "forwards" });
       });
-    }, 2400);
+    };
+    const burst = () => {
+      if (document.hidden) return;
+      busy = true; row.classList.add("burst");
+      setTimeout(() => { row.classList.remove("burst"); setTimeout(() => (busy = false), 700); }, 2600);
+    };
+    setTimeout(() => { setInterval(flip, 1300); setInterval(burst, 9000); setTimeout(burst, 2600); }, 1200);
   }
 
   /* Text decode: letters scramble, then resolve into the next assistant's name */
