@@ -1,0 +1,175 @@
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
+
+  /* Dark-mode wipe: the new theme spreads out from the toggle */
+  const themeBtn = document.getElementById("theme");
+  const label = () => themeBtn.setAttribute("aria-label", root.dataset.theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+  label();
+  themeBtn.addEventListener("click", () => {
+    const flip = () => {
+      if (root.dataset.theme === "light") delete root.dataset.theme; else root.dataset.theme = "light";
+      try { localStorage.setItem("theme", root.dataset.theme || "dark"); } catch (e) {}
+      label();
+    };
+    if (!document.startViewTransition || reduce) return flip();
+    const r = themeBtn.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(flip).ready.then(() => {
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: "cubic-bezier(.65,0,.35,1)", pseudoElement: "::view-transition-new(root)" });
+    });
+  });
+
+
+  /* Nav: Services (desktop) or the menu button (mobile) grows the bar into one panel */
+  const bar = document.getElementById("bar"), megaBtn = document.getElementById("megaBtn"), burger = document.getElementById("burger");
+  if (bar) {
+    const setOpen = (on) => {
+      bar.classList.toggle("open", on);
+      megaBtn.setAttribute("aria-expanded", on); burger.setAttribute("aria-expanded", on);
+      burger.setAttribute("aria-label", on ? "Close menu" : "Open menu");
+    };
+    const isOpen = () => bar.classList.contains("open");
+    megaBtn.addEventListener("click", () => setOpen(!isOpen()));
+    burger.addEventListener("click", () => setOpen(!isOpen()));
+    if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      let t;
+      megaBtn.addEventListener("mouseenter", () => { clearTimeout(t); setOpen(true); });
+      bar.addEventListener("mouseleave", () => { t = setTimeout(() => setOpen(false), 180); });
+      bar.addEventListener("mouseenter", () => clearTimeout(t));
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { setOpen(false); megaBtn.focus(); } });
+    document.addEventListener("click", (e) => { if (isOpen() && !bar.contains(e.target)) setOpen(false); });
+    bar.querySelectorAll(".mega a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  }
+
+  /* YouTube: load the player only when someone presses play */
+  document.querySelectorAll(".yt").forEach((box) => {
+    const b = box.querySelector(".yt-play");
+    b && b.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.id + "?autoplay=1";
+      f.title = b.getAttribute("aria-label").replace("Play the video: ", "");
+      f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+
+  /* Hero row: swap one logo at a time, tucking into the photo and popping back out */
+  const row = document.querySelector(".orbit-row");
+  if (row && !reduce) {
+    const pool = [["google-g.svg",""],["openai.svg","oa"],["claude.svg",""],["gemini.svg",""],["perplexity.svg",""],["deepseek.svg",""]];
+    const slots = ["s-l1","s-r1","s-l2","s-r2"].map((k) => row.querySelector("." + k));
+    const shown = () => slots.map((s) => s.querySelector("img").getAttribute("src").split("/").pop());
+    let n = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const slot = slots[n % slots.length]; n++;
+      const img = slot.querySelector("img"), left = slot.classList.contains("s-l1") || slot.classList.contains("s-l2");
+      const next = pool.find((p) => !shown().includes(p[0])); if (!next) return;
+      const dx = left ? 24 : -24;
+      img.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${dx}px) scale(.5)`, opacity: 0 }], { duration: 320, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }).finished.then(() => {
+        img.src = "assets/img/logos/" + next[0]; img.className = next[1];
+        img.animate([{ transform: `translateX(${dx}px) scale(.5)`, opacity: 0 }, { transform: "scale(1.1)", opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+      });
+    }, 2400);
+  }
+
+  /* Text decode: letters scramble, then resolve into the next assistant's name */
+  const dec = document.getElementById("decode");
+  if (dec && !reduce) {
+    const words = ["ChatGPT", "Claude", "Gemini", "Perplexity"];
+    /* Fix the word box to the widest name so the headline never reflows (no jitter) */
+    const fit = () => {
+      const probe = dec.cloneNode(); probe.style.cssText = "position:absolute;visibility:hidden;width:auto";
+      dec.parentNode.appendChild(probe);
+      let w = 0; for (const t of words) { probe.textContent = t + "."; w = Math.max(w, probe.getBoundingClientRect().width); }
+      probe.remove(); dec.parentNode.style.width = Math.ceil(w) + "px";
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+    addEventListener("resize", fit);
+    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let i = 0;
+    const run = (to) => {
+      const from = dec.textContent, len = Math.max(from.length, to.length), t0 = performance.now(), dur = 700;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        let s = "";
+        for (let k = 0; k < len; k++) {
+          const done = k / len < p;
+          s += done ? (to[k] || "") : (k < to.length ? glyphs[(Math.random() * glyphs.length) | 0] : "");
+        }
+        dec.textContent = s;
+        if (p < 1) requestAnimationFrame(step); else dec.textContent = to;
+      };
+      requestAnimationFrame(step);
+    };
+    setInterval(() => { if (!document.hidden) { i = (i + 1) % words.length; run(words[i]); } }, 3000);
+  }
+
+  /* Drag lift: grab a logo, it lifts and its shadow grows */
+  document.querySelectorAll(".tile").forEach((tile) => {
+    let sx = 0, sy = 0, bx = 0, by = 0, id = null;
+    tile.addEventListener("pointerdown", (e) => {
+      id = e.pointerId; tile.setPointerCapture(id); tile.classList.add("lifted");
+      sx = e.clientX; sy = e.clientY;
+      bx = parseFloat(tile.style.getPropertyValue("--dx")) || 0;
+      by = parseFloat(tile.style.getPropertyValue("--dy")) || 0;
+    });
+    tile.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== id) return;
+      tile.style.setProperty("--dx", bx + e.clientX - sx + "px");
+      tile.style.setProperty("--dy", by + e.clientY - sy + "px");
+    });
+    const drop = (e) => { if (e.pointerId !== id) return; id = null; tile.classList.remove("lifted"); };
+    tile.addEventListener("pointerup", drop);
+    tile.addEventListener("pointercancel", drop);
+  });
+
+  /* Toast stack: opens once on load so people see all three, then folds back */
+  const toasts = document.getElementById("toasts");
+  if (toasts && !reduce) {
+    setTimeout(() => toasts.classList.add("open"), 900);
+    setTimeout(() => toasts.classList.remove("open"), 3800);
+  }
+  toasts && toasts.addEventListener("click", () => toasts.classList.toggle("open"));
+
+  /* Number odometer: each digit rolls into place */
+  const stats = document.querySelectorAll(".stats dd");
+  stats.forEach((dd) => {
+    const v = dd.textContent.trim();
+    dd.setAttribute("aria-label", v);
+    dd.textContent = "";
+    [...v].forEach((ch) => {
+      if (/\d/.test(ch)) {
+        const col = document.createElement("span"); col.className = "odo-col"; col.setAttribute("aria-hidden", "true");
+        const strip = document.createElement("span"); strip.className = "odo-strip"; strip.dataset.d = ch;
+        for (let n = 0; n <= 9; n++) { const s = document.createElement("span"); s.textContent = n; strip.appendChild(s); }
+        col.appendChild(strip); dd.appendChild(col);
+      } else {
+        const s = document.createElement("span"); s.textContent = ch; s.setAttribute("aria-hidden", "true"); dd.appendChild(s);
+      }
+    });
+  });
+  const roll = (dd) => dd.querySelectorAll(".odo-strip").forEach((s, k) => {
+    s.style.transitionDelay = k * 70 + "ms";
+    s.style.transform = `translateY(-${s.dataset.d}em)`;
+  });
+
+  /* Checkmark draw */
+  const ticks = document.getElementById("ticks");
+  if (!reduce && "IntersectionObserver" in window) {
+    ticks && ticks.classList.add("armed");
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      if (en.target === ticks) ticks.classList.add("in"); else roll(en.target);
+      io.unobserve(en.target);
+    }), { threshold: 0.4 });
+    stats.forEach((dd) => io.observe(dd));
+    ticks && io.observe(ticks);
+  } else {
+    stats.forEach(roll);
+  }
+})();

@@ -1,0 +1,19 @@
+# Umer does AI
+
+> Umer Daraz Khan is an SEO and AI search consultant in Islamabad, Pakistan, with 10 years of SEO experience (56M organic clicks at Skyscrapers, 50+ sites on Google's first page). He offers an AI Search Visibility Audit ($350) and publishes 40+ free SEO tools on GitHub.
+
+## Pages
+
+- [Home, as markdown](https://umerdarazkha-debug.github.io/index.md): services, results, tools, writing, FAQ
+
+## Tools
+
+- [ai-search-visibility-checker](https://github.com/umerdarazkha-debug/ai-search-visibility-checker): Asks ChatGPT, Gemini and Google AI Overviews the same buyer questions 5 times each and shows how often they mention, cite and recommend your brand.
+- [seo-audit-dashboard](https://github.com/umerdarazkha-debug/seo-audit-dashboard): Turns a Screaming Frog crawl into an audit developers can fix: one offline dashboard plus an Excel workbook.
+- [mentioned-not-cited](https://github.com/umerdarazkha-debug/mentioned-not-cited): Finds the prompts where AI answers name your brand but link to someone else.
+- [core-update-impact-report](https://github.com/umerdarazkha-debug/core-update-impact-report): Compares Search Console data before and after a Google core update and gives the likely cause of each change.
+- [traffic-drop-detective](https://github.com/umerdarazkha-debug/traffic-drop-detective): Works out why organic traffic fell: AI Overviews, a Google update, seasonality, a site change or lower demand.
+- [keyword-cannibalization-finder](https://github.com/umerdarazkha-debug/keyword-cannibalization-finder): Shows which of your pages compete for the same searches and which one should win.
+- [internal-link-finder](https://github.com/umerdarazkha-debug/internal-link-finder): Tells you which internal links to add, with the exact sentence and anchor text.
+- [schema-fact-checker](https://github.com/umerdarazkha-debug/schema-fact-checker): Checks your schema markup against what each page actually shows and lists every mismatch.
+- [seo-page-team](https://github.com/umerdarazkha-debug/seo-page-team): A Claude Code plugin where six subagents research, write, link and check one SEO page.
