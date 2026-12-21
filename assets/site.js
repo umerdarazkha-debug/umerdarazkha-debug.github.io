@@ -144,7 +144,7 @@
   toasts && toasts.addEventListener("click", () => toasts.classList.toggle("open"));
 
   /* Number odometer: each digit rolls into place */
-  const stats = document.querySelectorAll(".stats dd");
+  const stats = document.querySelectorAll(".stats dd, .role-stats dd");
   stats.forEach((dd) => {
     const v = dd.textContent.trim();
     dd.setAttribute("aria-label", v);
@@ -164,6 +164,21 @@
     s.style.transitionDelay = k * 70 + "ms";
     s.style.transform = `translateY(-${s.dataset.d}em)`;
   });
+
+  /* Ticket tilt: the price card leans toward the pointer */
+  const ticket = document.querySelector(".price");
+  if (ticket && !reduce && matchMedia("(hover:hover)").matches) {
+    ticket.addEventListener("pointermove", (e) => {
+      const r = ticket.getBoundingClientRect();
+      ticket.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 8 + "deg");
+      ticket.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 8 + "deg");
+    });
+    ticket.addEventListener("pointerleave", () => { ticket.style.setProperty("--rx", "0deg"); ticket.style.setProperty("--ry", "0deg"); });
+  }
+  /* Ticket notches sit on the dashed tear line */
+  const stub = ticket && ticket.querySelector(".price-stub");
+  const tear = () => stub && ticket.style.setProperty("--tear", stub.offsetTop + "px");
+  tear(); addEventListener("resize", tear);
 
   /* Checkmark draw */
   const ticks = document.getElementById("ticks");

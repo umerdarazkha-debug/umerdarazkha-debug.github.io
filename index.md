@@ -4,7 +4,7 @@ Get found on Google and named by ChatGPT. I'm Umer Daraz Khan, an SEO consultant
 
 ## Results
 
-- 56M organic clicks driven at Skyscrapers, 5.74M of them in a single year
+- 56M organic clicks driven, 5.74M of them in a single year
 - 50+ websites on Google's first page
 - 4 sites taken to #1 on competitive US keywords, 3 built from zero
 - Led an SEO team of 20+ and trained 110+ marketers
