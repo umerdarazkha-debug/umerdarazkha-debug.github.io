@@ -1,12 +1,12 @@
 # Umer Daraz Khan: SEO and AI Search Consultant (Umer does AI)
 
-Get found on Google and named by ChatGPT. I'm Umer Daraz Khan, an SEO consultant based in Islamabad with 10 years of SEO experience. I help SaaS and service businesses show up when buyers ask AI what to use.
+Get found on Google and named by ChatGPT. I'm Umer Daraz Khan, an SEO consultant based in Islamabad with 10 years of SEO experience. I help businesses show up when buyers ask AI what to use.
 
 ## Results
 
-- 56M organic clicks driven, 5.74M of them in a single year
+- 110M organic clicks driven, 5.74M of them in a single year
 - 50+ websites on Google's first page
-- 4 sites taken to #1 on competitive US keywords, 3 built from zero
+- 10+ sites taken to #1 on competitive keywords
 - Led an SEO team of 20+ and trained 110+ marketers
 - 40+ free, open source SEO tools on GitHub
 
@@ -45,7 +45,7 @@ SEO gets your pages ranked in Google. AEO, answer engine optimization, gets your
 
 ### Who is the AI visibility audit for?
 
-SaaS companies and service businesses that already get some traffic from Google and want to know why AI assistants recommend their competitors instead. If your site is brand new, start with my free tools.
+Businesses that already get some traffic from Google and want to know why AI assistants recommend their competitors instead. If your site is brand new, start with my free tools.
 
 ### How much does it cost?
 
