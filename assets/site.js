@@ -195,3 +195,29 @@
     stats.forEach(roll);
   }
 })();
+
+/* Pixel seam: the top edge of each stacked card assembles from a band of pixels */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!CSS.supports("animation-timeline: view()")) return;
+  document.querySelectorAll(".proof, .audit").forEach((card) => {
+    const band = document.createElement("div");
+    band.className = "pix";
+    band.setAttribute("aria-hidden", "true");
+    const cols = innerWidth < 700 ? 22 : 56;
+    band.style.setProperty("--cols", cols);
+    const rows = 4;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const i = document.createElement("i");
+        // rows further from the card leave first; each cell gets its own moment
+        const start = (r * 7) + Math.random() * 24;
+        i.style.setProperty("--a", start.toFixed(1) + "%");
+        i.style.setProperty("--b", (start + 10 + Math.random() * 12).toFixed(1) + "%");
+        if (Math.random() < 0.07) i.className = "hot";
+        band.appendChild(i);
+      }
+    }
+    card.prepend(band);
+  });
+})();
