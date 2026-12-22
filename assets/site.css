@@ -606,18 +606,8 @@ p{margin:0 0 16px}
 .proof::before{inset:0 28px auto}
 @media (max-width:860px){.proof{margin:0 6px;border-radius:22px}.proof::before{inset:0 22px auto}}
 
-/* Section hand-off: the hero sinks back as the scoreboard slides over it */
+/* Scoreboard card sits above the hero */
 .proof{position:relative;z-index:2}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .hero{transform-origin:50% 100%;animation:hero-recede linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-    @keyframes hero-recede{to{transform:translateY(22%) scale(.9);filter:brightness(.7) saturate(.8);border-radius:40px}}
-    .stats-lead dd{animation:lead-rise linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
-    @keyframes lead-rise{from{transform:scale(.7) translateY(30px);letter-spacing:-.02em}to{transform:none}}
-    .proof{animation:proof-lift linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-    @keyframes proof-lift{from{box-shadow:0 -30px 60px -20px hsl(230 60% 10% / 0)}to{box-shadow:0 -30px 60px -20px hsl(230 60% 10% / .45)}}
-  }
-}
 /* Offer bar v2: stacked and centred, button at the bottom */
 .offer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;max-width:880px;padding:clamp(28px,4vw,40px) clamp(20px,4vw,40px)}
 .offer-title{max-width:none;font-size:clamp(20px,2vw,24px)}
@@ -630,70 +620,7 @@ p{margin:0 0 16px}
 .offer{max-width:1000px}.offer-facts{gap:10px 24px}@media (max-width:900px){.offer-facts{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;text-align:left}}@media (max-width:520px){.offer-facts{grid-template-columns:1fr}}
 .offer-facts{width:100%}
 .offer-facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:12px 28px;text-align:left}@media (max-width:1100px){.offer-facts{grid-template-columns:repeat(2,auto)}}@media (max-width:520px){.offer-facts{grid-template-columns:1fr}}
-/* Section hand-off #2: Work sinks back as the audit card slides over it */
+/* Audit as a rounded card */
 .audit{position:relative;z-index:2;margin:0 10px;border-radius:28px;background:var(--bg-2);border:1px solid var(--line)}
 .audit::before{content:"";position:absolute;inset:0 28px auto;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.8}
 @media (max-width:860px){.audit{margin:0 6px;border-radius:22px}.audit::before{inset:0 22px auto}}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    #work{transform-origin:50% 100%;animation:work-recede linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-    @keyframes work-recede{to{transform:translateY(14%) scale(.92);opacity:.35;filter:saturate(.6)}}
-    .audit{animation:audit-lift linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-    @keyframes audit-lift{from{box-shadow:0 -30px 60px -20px hsl(230 60% 10% / 0)}to{box-shadow:0 -30px 60px -20px hsl(230 60% 10% / .45)}}
-    .audit h2{animation:lead-rise linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
-  }
-}
-
-/* Scroll v3: the section you leave tilts back like a sheet laid down,
-   the next card grows in while its top edge assembles from pixels */
-.proof{--pix:hsl(240 6% 5%)}
-:root[data-theme="dark"] .proof,:root:not([data-theme="light"]) .proof{--pix:var(--bg-2)}
-.audit{--pix:var(--bg-2)}
-.pix{position:absolute;left:28px;right:28px;bottom:100%;display:grid;grid-template-columns:repeat(var(--cols),1fr);pointer-events:none;z-index:1}
-.pix i{aspect-ratio:1;background:var(--pix);transform:scale(0);transform-origin:50% 100%}
-.pix i.hot{background:var(--accent)}
-@media (max-width:860px){.pix{left:22px;right:22px}}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .proof,.audit{view-timeline:--stack block}
-    .hero{transform-origin:50% 100%;animation:sheet-down cubic-bezier(.3,0,.2,1) both;animation-timeline:view();animation-range:exit 0% exit 100%}
-    #work{transform-origin:50% 100%;animation:sheet-down-soft cubic-bezier(.3,0,.2,1) both;animation-timeline:view();animation-range:exit 0% exit 100%}
-    @keyframes sheet-down{to{transform:perspective(1600px) translateY(18%) rotateX(14deg) scale(.88);filter:brightness(.6) saturate(.7);border-radius:48px}}
-    @keyframes sheet-down-soft{to{transform:perspective(1600px) translateY(10%) rotateX(12deg) scale(.9);opacity:.4}}
-    .proof{animation:card-rise cubic-bezier(.2,.7,.1,1) both,proof-lift linear both;animation-timeline:--stack,--stack;animation-range:entry 0% entry 70%,entry 0% entry 60%}
-    .audit{animation:card-rise cubic-bezier(.2,.7,.1,1) both,audit-lift linear both;animation-timeline:--stack,--stack;animation-range:entry 0% entry 70%,entry 0% entry 60%}
-    @keyframes card-rise{from{scale:.92 1;translate:0 40px;border-radius:64px}to{scale:1;translate:0 0}}
-    .pix i{animation:pix-out steps(1,end) both,pix-in linear both;animation-timeline:--stack,--stack;animation-range:entry calc(var(--a) + 8%) entry calc(var(--b) + 8%),entry 0% entry var(--a)}
-    @keyframes pix-in{from{transform:scale(0)}to{transform:scale(1)}}
-    @keyframes pix-out{from{opacity:1}to{opacity:0}}
-  }
-}
-@media (prefers-reduced-motion:reduce){.pix{display:none}}
-.pix i{box-shadow:0 0 0 .6px var(--pix)}.pix i.hot{box-shadow:none}
-
-/* Scroll v4: smooth halftone seams on every section, gentle recede, no tilt */
-main > section:not(.hero){position:relative}
-.pix{--pix:var(--line-2);left:28px;right:28px;opacity:.55}
-.pix-card{opacity:1}
-.proof .pix{--pix:hsl(240 6% 5%)}
-:root:not([data-theme="light"]) .proof .pix{--pix:var(--bg-2)}
-.audit .pix{--pix:var(--bg-2)}
-.pix i{transform:scale(var(--s));border-radius:1px;box-shadow:none;will-change:transform}
-.pix-card i{box-shadow:0 0 0 .5px var(--pix)}
-.pix-card i.hot{background:var(--accent);box-shadow:none}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    main > section:not(.hero){view-timeline:--stack block}
-    .hero{transform-origin:50% 100%;animation:recede linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-    #work{transform-origin:50% 100%;animation:recede-soft linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-    @keyframes recede{to{transform:translateY(10%) scale(.95);border-radius:40px}}
-    @keyframes recede-soft{to{transform:translateY(6%) scale(.96);opacity:.6}}
-    .proof,.audit{animation:card-rise linear both,proof-lift linear both;animation-timeline:--stack,--stack;animation-range:entry 0% entry 90%,entry 0% entry 60%}
-    @keyframes card-rise{from{scale:.97 1;translate:0 24px}to{scale:1;translate:0 0}}
-    .pix i{animation:pix-melt linear both;animation-timeline:--stack;animation-range:entry var(--a) entry var(--b)}
-    @keyframes pix-melt{from{transform:scale(var(--s))}to{transform:scale(0)}}
-  }
-}
-.pix-card{top:0;bottom:auto;left:0;right:0}
-.proof .pix,.audit .pix,:root:not([data-theme="light"]) .proof .pix{--pix:var(--bg)}
-.pix{top:0;bottom:auto}
