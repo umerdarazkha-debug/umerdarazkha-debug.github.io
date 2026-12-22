@@ -196,28 +196,35 @@
   }
 })();
 
-/* Pixel seam: the top edge of each stacked card assembles from a band of pixels */
+/* Pixel seam: a halftone band of pixels at the top of every section that
+   melts away as the section scrolls in. Strong on the cards, faint elsewhere. */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!CSS.supports("animation-timeline: view()")) return;
-  document.querySelectorAll(".proof, .audit").forEach((card) => {
+  document.querySelectorAll("main > section:not(.hero)").forEach((sec) => {
+    const card = sec.matches(".proof, .audit");
     const band = document.createElement("div");
-    band.className = "pix";
+    band.className = card ? "pix pix-card" : "pix";
     band.setAttribute("aria-hidden", "true");
-    const cols = innerWidth < 700 ? 22 : 56;
+    const cell = card ? (innerWidth < 700 ? 10 : 12) : (innerWidth < 700 ? 8 : 10);
+    const cols = Math.max(8, Math.round((sec.clientWidth - 56) / cell));
+    const rows = card ? 4 : 3;
     band.style.setProperty("--cols", cols);
-    const rows = 4;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const i = document.createElement("i");
-        // rows further from the card leave first; each cell gets its own moment
-        const start = (r * 7) + Math.random() * 24;
-        i.style.setProperty("--a", start.toFixed(1) + "%");
-        i.style.setProperty("--b", (start + 10 + Math.random() * 12).toFixed(1) + "%");
-        if (Math.random() < 0.07) i.className = "hot";
+        // halftone: dots grow toward the section edge, with a little jitter
+        // cards: biggest dots on the top edge (inside the card); others: toward the section
+        const k = rows - r;
+        const s = Math.min(1, (k / rows) * (0.75 + Math.random() * 0.4));
+        const a = (rows - k) * 4 + Math.random() * 12;
+        i.style.setProperty("--s", s.toFixed(2));
+        i.style.setProperty("--a", a.toFixed(1) + "%");
+        i.style.setProperty("--b", (a + 26 + Math.random() * 14).toFixed(1) + "%");
+        if (card && Math.random() < 0.05) i.className = "hot";
         band.appendChild(i);
       }
     }
-    card.prepend(band);
+    sec.prepend(band);
   });
 })();
