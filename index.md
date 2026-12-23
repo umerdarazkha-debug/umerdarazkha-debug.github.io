@@ -8,7 +8,7 @@ Get found on Google and named by ChatGPT. I'm Umer Daraz Khan, an SEO consultant
 - 50+ websites on Google's first page
 - 10+ sites taken to #1 on competitive keywords
 - Led an SEO team of 20+ and trained 110+ marketers
-- 40+ free, open source SEO tools on GitHub
+- 40+ free, open source SEO and AI tools on GitHub
 
 ## AI Search Visibility Audit
 
