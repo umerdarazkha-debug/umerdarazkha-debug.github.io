@@ -5,6 +5,7 @@
 ## Pages
 
 - [Home, as markdown](https://umerdarazkha-debug.github.io/index.md): services, results, tools, writing, FAQ
+- [Sample AI visibility audit: Calendly](https://umerdarazkha-debug.github.io/sample-audit/index.md): 200 AI answers, findings and 10 fixes
 
 ## Tools
 

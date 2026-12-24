@@ -14,6 +14,8 @@ Get found on Google and named by ChatGPT. I'm Umer Daraz Khan, an SEO consultant
 
 $350 one time ($199 for the first 3 clients). Report in 5 working days, plus a 30 minute call. Covers how ChatGPT, Gemini, Perplexity and Google AI Overviews answer your buyers' questions, which competitors they name, what they get wrong about you, a technical SEO check and the 10 fixes that matter most. Monthly SEO and AEO work starts at $800 a month.
 
+See a sample: https://umerdarazkha-debug.github.io/sample-audit/
+
 Book by email: umerdoesai@gmail.com
 
 ## Free tools
