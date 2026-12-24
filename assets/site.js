@@ -195,3 +195,41 @@
     stats.forEach(roll);
   }
 })();
+
+/* Sample audit wall: starts on Named, drains to Linked once it's in view, then the reader is in charge */
+(() => {
+  const wall = document.getElementById("wall"), sw = document.getElementById("sample-switch"), read = document.getElementById("wall-read");
+  if (!wall || !sw || !read) return;
+  const rest = read.textContent;
+  let timer, five;
+  const show = (v) => {
+    wall.dataset.v = v;
+    sw.classList.toggle("on-linked", v === "linked");
+    sw.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    if (five) say();
+  };
+  const say = () => {
+    const linked = wall.dataset.v === "linked", n = linked ? five.dataset.l : five.dataset.n;
+    const q = document.createElement("b");
+    q.textContent = "\u201c" + five.dataset.q + "\u201d";
+    read.replaceChildren(q, document.createElement("br"), five.closest(".wall-row").dataset.e + (linked ? " linked to Calendly in " : " named Calendly in ") + n + " of 5 answers.");
+  };
+  const pick = (f) => {
+    if (f === five) return;
+    five && five.classList.remove("on");
+    five = f;
+    if (f) { f.classList.add("on"); say(); } else read.textContent = rest;
+  };
+  sw.hidden = false;
+  sw.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) { clearTimeout(timer); io && io.disconnect(); show(b.dataset.v); } });
+  const rows = wall.querySelector(".wall-rows");
+  rows.addEventListener("pointerover", (ev) => { const f = ev.target.closest(".five"); if (f) pick(f); });
+  rows.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") pick(null); });
+  let io;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches || !("IntersectionObserver" in window)) return show("linked");
+  /* First state is set with no transition, so the switch and the wall always agree */
+  const sec = document.getElementById("sample");
+  sec.classList.add("still"); show("named"); void sec.offsetWidth; sec.classList.remove("still");
+  io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); timer = setTimeout(() => show("linked"), 1500); } }, { threshold: 0.6 });
+  io.observe(rows);
+})();
