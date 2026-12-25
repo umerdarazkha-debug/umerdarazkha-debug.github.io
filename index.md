@@ -16,6 +16,8 @@ $350 one time ($199 for the first 3 clients). Report in 5 working days, plus a 3
 
 See a sample: https://umerdarazkha-debug.github.io/sample-audit/
 
+Case study data: https://github.com/umerdarazkha-debug/ai-search-case-studies
+
 Book by email: umerdoesai@gmail.com
 
 ## Free tools
