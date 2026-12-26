@@ -23,6 +23,7 @@ Book by email: umerdoesai@gmail.com
 ## Free tools
 
 - [ai-search-visibility-checker](https://github.com/umerdarazkha-debug/ai-search-visibility-checker): Asks ChatGPT, Gemini and Google AI Overviews the same buyer questions 5 times each and shows how often they mention, cite and recommend your brand.
+- [ai-change-checker](https://github.com/umerdarazkha-debug/ai-change-checker): Compares two AI visibility checks and tells you which changes are real and which are just random.
 - [seo-audit-dashboard](https://github.com/umerdarazkha-debug/seo-audit-dashboard): Turns a Screaming Frog crawl into an audit developers can fix: one offline dashboard plus an Excel workbook.
 - [mentioned-not-cited](https://github.com/umerdarazkha-debug/mentioned-not-cited): Finds the prompts where AI answers name your brand but link to someone else.
 - [core-update-impact-report](https://github.com/umerdarazkha-debug/core-update-impact-report): Compares Search Console data before and after a Google core update and gives the likely cause of each change.
